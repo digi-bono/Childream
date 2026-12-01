@@ -42,11 +42,22 @@ public/                 配信されるファイル一式（Workers の静的ア
   assets/css/style.css  共通スタイル
   assets/js/main.js     共通スクリプト
   images/               画像
-src/index.js            Worker（Basic 認証をかけてから静的アセットを返す）
+src/index.js            Worker（Basic 認証 → 静的アセットを返す → 共通部分を差し込む）
+src/partials/           共通部分の HTML（header.html＝ヘッダーとスマホメニュー、footer.html＝フッター・TOP ボタン・固定通話バー）
 wrangler.jsonc          Cloudflare Workers の設定
 ```
 
-ページは `<ページ名>/index.html` の形で置く（`/recruit/` のように末尾スラッシュの URL で配信される）。ヘッダー・メニュー・フッターは各 HTML に同じものが書かれているので、変更するときは全ページをそろえて直す。
+ページは `<ページ名>/index.html` の形で置く（`/recruit/` のように末尾スラッシュの URL で配信される）。ヘッダー・メニュー・フッターは各ページに書かず、`src/partials/` の 1 か所で管理する。各ページの `<body>` 直後と `</main>` 直後には目印だけを置き、配信時に Worker（HTMLRewriter）が中身に置き換える。
+
+```html
+<div data-include="header" data-current="/blog/"></div>   <!-- data-current：ナビで「表示中」にするリンクの href（トップ・お問い合わせは省略） -->
+<div data-include="footer"></div>
+```
+
+- 採用ページだけは `data-variant="recruit"` を付け、ヘッダーのボタンと固定通話バーを「応募する」にする。
+- partials 内の `{{action}}`・`{{callbar_sub}}` は `src/index.js` の `VARIANTS` で埋める。
+- 電話番号・メニュー項目・フッターのリンクを変えるときは partials だけを直す（ページ側は触らない）。
+- 新しいページを作るときは、既存ページをコピーして目印 2 つを残す。
 
 ## インフラ
 
@@ -56,7 +67,7 @@ wrangler.jsonc          Cloudflare Workers の設定
 - **Basic 認証**：公開前の確認用。環境変数 `BASIC_AUTH_USER` と `BASIC_AUTH_PASSWORD` が両方設定されているときだけ有効になり、未設定なら認証なしで公開される。
   - 本番の値は Cloudflare の Secrets に登録する（`npx wrangler secret put BASIC_AUTH_USER` など）。
   - ローカルの値は `.dev.vars` に書く（`.gitignore` 済み）。
-- **ローカル確認**：`npx wrangler dev`（Worker と認証込み）、または `public/` をそのまま静的サーバーで配信する（例：`python3 -m http.server`）。
+- **ローカル確認**：`npx wrangler dev` を使う。共通部分は Worker が差し込むため、`public/` を静的サーバー（`python3 -m http.server` など）で直接配信するとヘッダーとフッターが表示されない。
 - **デプロイ**：`npx wrangler deploy`（Cloudflare アカウントへのログインが必要）。
 
 ## 機密情報の扱い

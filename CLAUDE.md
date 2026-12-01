@@ -63,7 +63,7 @@ wrangler.jsonc          Cloudflare Workers の設定
 
 - **ホスティング**：Cloudflare Workers（静的アセット配信）。Worker 名は `childream`（`wrangler.jsonc`）。以前は Cloudflare Pages だったが Workers に移行済み。
 - `assets.directory` が `./public`、`run_worker_first: true` で、すべてのリクエストが先に `src/index.js` を通る。
-- `preview_urls` は無効。
+- `preview_urls` は有効（`wrangler.jsonc` で `true`）。プレビュー URL でも Basic 認証は同じようにかかる。
 - **Basic 認証**：公開前の確認用。環境変数 `BASIC_AUTH_USER` と `BASIC_AUTH_PASSWORD` が両方設定されているときだけ有効になり、未設定なら認証なしで公開される。
   - 本番の値は Cloudflare の Secrets に登録する（`npx wrangler secret put BASIC_AUTH_USER` など）。
   - ローカルの値は `.dev.vars` に書く（`.gitignore` 済み）。

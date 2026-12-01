@@ -55,6 +55,37 @@ const rewriter = new HTMLRewriter().on("div[data-include]", {
   },
 });
 
+/*
+ * 開発中の表示（ページ上部に固定する帯）
+ *
+ * workers.dev（プレビュー URL を含む）と localhost のときだけ出す。独自ドメインの本番には出ない。
+ * 版と更新日は wrangler.jsonc の version_metadata（CF_VERSION_METADATA）から取る。
+ */
+function isDevHost(hostname) {
+  return hostname.endsWith(".workers.dev") || hostname === "localhost" || hostname === "127.0.0.1";
+}
+
+function formatJst(timestamp) {
+  const t = Date.parse(timestamp);
+  if (Number.isNaN(t)) return "";
+  const d = new Date(t + 9 * 60 * 60 * 1000);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}/${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function renderDevbar(meta) {
+  const parts = ["開発中のプレビューです"];
+  const updated = meta && meta.timestamp ? formatJst(meta.timestamp) : "";
+  parts.push(updated ? `更新 ${updated}` : "ローカル");
+  if (meta && meta.id) parts.push(`版 ${meta.id.slice(0, 8)}`);
+  if (meta && meta.tag) parts.push(meta.tag);
+  return `<div class="cd-devbar" role="note">${parts.map(escapeHtml).join("<span aria-hidden=\"true\">｜</span>")}</div>`;
+}
+
 async function serve(request, env) {
   const url = new URL(request.url);
   if (url.pathname.endsWith("/") || url.pathname.endsWith(".html")) {
@@ -66,7 +97,13 @@ async function serve(request, env) {
   const res = await env.ASSETS.fetch(request);
   const type = res.headers.get("Content-Type") || "";
   if (!type.includes("text/html")) return res;
-  const out = rewriter.transform(res);
+  let out = rewriter.transform(res);
+  if (isDevHost(url.hostname)) {
+    const devbar = renderDevbar(env.CF_VERSION_METADATA);
+    out = new HTMLRewriter()
+      .on("body", { element(el) { el.prepend(devbar, { html: true }); } })
+      .transform(out);
+  }
   const headers = new Headers(out.headers);
   // 共通部分だけ変わってもページの ETag は変わらないため、古い表示が残らないよう外す
   headers.delete("ETag");

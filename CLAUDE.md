@@ -58,6 +58,7 @@ wrangler.jsonc          Cloudflare Workers の設定
 - partials 内の `{{action}}`・`{{callbar_sub}}` は `src/index.js` の `VARIANTS` で埋める。
 - 電話番号・メニュー項目・フッターのリンクを変えるときは partials だけを直す（ページ側は触らない）。
 - 新しいページを作るときは、既存ページをコピーして目印 2 つを残す。
+- `*.workers.dev`（プレビュー URL を含む）と `localhost` で配信するときは、Worker が `<body>` の先頭に「開発中」の帯（`.cd-devbar`）を差し込む。帯の更新日時と版は `version_metadata`（`CF_VERSION_METADATA`）から取る。独自ドメインの本番には出ない。
 
 ## インフラ
 

@@ -5,19 +5,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Quicksand:wght@500;600;700&display=swap");
 
 :root{
-  --cream: #faf6ef;
+  --cream: #fffaf2;
   --surface: #ffffff;
-  --pink: #e98fa3;
-  --pink-dark: #d96f88;
-  --pink-light: #f8d9df;
-  --pink-50: #fdf2f4;
-  --pink-ink: #b04862;
-  --green: #5fa777;
-  --green-ink: #36704a;
-  --green-50: #eef6f1;
+  --pink: #f598ae;
+  --pink-dark: #ec7c97;
+  --pink-light: #fde0e7;
+  --pink-50: #fff3f6;
+  --pink-ink: #bb4467;
+  --green: #68bd84;
+  --green-ink: #357a4e;
+  --green-50: #effaf3;
   --ink: #4a3f3f;
-  --ink-soft: #7a6e6e;
-  --line: #e3d8d8;
+  --ink-soft: #776a6a;
+  --line: #efe2e3;
   --danger: #e24c5a;
   --on-brand: #ffffff;
   --footer-bg: var(--pink-50);

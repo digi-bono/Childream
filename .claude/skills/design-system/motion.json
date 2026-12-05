@@ -1,0 +1,22 @@
+{
+  "keyframes": [
+    {"name": "cd-fadeUp", "css": "from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}", "usage": "スクロールで要素がふわっと下から出る（.cd-reveal → .is-in）。"},
+    {"name": "cd-blurIn", "css": "from{opacity:0;filter:blur(10px);transform:scale(1.02)}to{opacity:1;filter:blur(0);transform:none}", "usage": "ページ見出し・ヒーローの文字がぼかしから現れる（.cd-blur）。"},
+    {"name": "cd-zoom", "css": "from{transform:scale(1)}to{transform:scale(1.08)}", "usage": "トップのヒーロー写真をゆっくり拡大する。"},
+    {"name": "cd-float", "css": "0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}", "usage": "装飾の丸がゆらゆら上下する（.cd-float）。"},
+    {"name": "cd-sway", "css": "0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}", "usage": "見出しの四つ葉が左右に揺れる（.cd-sway、transform-origin: 50% 90%）。"}
+  ],
+  "tokens": [
+    {"name": "ease-soft", "value": "cubic-bezier(.22,.61,.36,1)", "usage": "出現・メニュー開閉の標準イージング。"},
+    {"name": "reveal", "value": "cd-fadeUp .8s ease-soft both", "usage": "スクロール出現。"},
+    {"name": "reveal-stagger", "value": ".12s", "usage": "並んだ要素の時間差（data-delay=1/2/3 で .12s / .24s / .36s）。"},
+    {"name": "blur-in", "value": "cd-blurIn 1.2s ease both", "usage": "見出しの出現。続く要素は .1s ずつ遅らせる。"},
+    {"name": "hero-zoom", "value": "cd-zoom 12s linear both", "usage": "ヒーロー写真。"},
+    {"name": "float", "value": "cd-float 6s ease-in-out infinite", "usage": "装飾の丸。"},
+    {"name": "sway", "value": "cd-sway 4s ease-in-out infinite", "usage": "四つ葉。"},
+    {"name": "hover-fast", "value": ".3s ease", "usage": "色・背景色・矢印の移動など小さな hover。"},
+    {"name": "hover-lift", "value": "transform .4s ease, box-shadow .4s ease", "usage": "カードの hover：4px 浮かせ、影を shadow-card → shadow-hover に。"},
+    {"name": "drawer", "value": "transform .35s ease-soft", "usage": "スマホメニューの開閉。"}
+  ],
+  "reducedMotion": "prefers-reduced-motion: reduce のときは、アニメーションとトランジションをすべて止め、.cd-reveal は最初から表示する。"
+}

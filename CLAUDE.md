@@ -19,6 +19,7 @@ public/                 配信されるファイル一式（Workers の静的ア
   recruit/              採用情報（エントリーフォーム含む。職種ページは recruit/<slug>/index.html）
   about/                法人概要・アクセス
   contact/              お問い合わせ
+  privacy/              プライバシーポリシー
   assets/css/style.css  共通スタイル
   assets/js/main.js     共通スクリプト
   images/               画像

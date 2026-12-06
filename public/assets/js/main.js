@@ -88,18 +88,12 @@
     }, { passive: true });
   });
 
-  /* ---------- 折りたたみ（details）へのページ内リンク：開いてから移動 ---------- */
-  function openDetailsFromHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    var el = id && document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') el.open = true;
+  /* ---------- 職種ページの「この職種に応募する」：?job= の職種をエントリーフォームで選択済みにする ---------- */
+  var jobParam = new URLSearchParams(location.search).get('job');
+  var jobSelect = document.querySelector('#entry select[name="job"]');
+  if (jobParam && jobSelect) {
+    Array.prototype.forEach.call(jobSelect.options, function (o) { if (o.text === jobParam) jobSelect.value = o.value; });
   }
-  window.addEventListener('hashchange', openDetailsFromHash);
-  openDetailsFromHash();
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (a && a.getAttribute('href') === location.hash) openDetailsFromHash();
-  });
 
   /* ---------- Instagram 公式埋め込み：data-ig-posts に投稿URL（空白区切り）があれば差し替え ---------- */
   document.querySelectorAll('[data-ig-posts]').forEach(function (box) {

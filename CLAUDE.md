@@ -16,7 +16,7 @@ public/                 配信されるファイル一式（Workers の静的ア
   users/                ご利用をお考えの方へ
   survey/               アンケート結果
   blog/                 お知らせ・ブログ一覧（記事は blog/<slug>/index.html）
-  recruit/              採用情報（エントリーフォーム含む）
+  recruit/              採用情報（エントリーフォーム含む。職種ページは recruit/<slug>/index.html）
   about/                法人概要・アクセス
   contact/              お問い合わせ
   assets/css/style.css  共通スタイル

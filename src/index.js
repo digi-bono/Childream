@@ -22,8 +22,8 @@ const VARIANTS = {
     callbar_sub: `<a class="cd-callbar__sub" href="/contact/">${MAIL_ICON}メールで相談</a>`,
   },
   recruit: {
-    action: '<a class="cd-btn cd-btn--green cd-btn--plain" href="#entry">応募する</a>',
-    callbar_sub: `<a class="cd-callbar__sub" href="#entry">${MAIL_ICON}応募する</a>`,
+    action: '<a class="cd-btn cd-btn--green cd-btn--plain" href="/recruit/#entry">応募する</a>',
+    callbar_sub: `<a class="cd-callbar__sub" href="/recruit/#entry">${MAIL_ICON}応募する</a>`,
   },
 };
 

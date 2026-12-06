@@ -2,38 +2,18 @@ import headerHtml from "./partials/header.html";
 import footerHtml from "./partials/footer.html";
 
 /*
- * 共通部分（ヘッダー・メニュー・フッター・固定通話バー）の差し込み
+ * 共通部分（ヘッダー・メニュー・フッター）の差し込み
  *
  * 各ページには次の目印だけを書いておき、配信時にここで中身に置き換える。
- *   <div data-include="header" data-current="/blog/" data-variant="recruit"></div>
- *   <div data-include="footer" data-variant="recruit"></div>
+ *   <div data-include="header" data-current="/blog/"></div>
+ *   <div data-include="footer"></div>
  *
  * - data-current : ヘッダーのナビで「表示中」にするリンクの href（省略可）
- * - data-variant : "recruit" で採用ページ用（応募ボタン）。省略時は通常版
  *
- * 中身は src/partials/*.html。{{action}} と {{callbar_sub}} は下の VARIANTS で埋める。
+ * 中身は src/partials/*.html。
  */
-const MAIL_ICON =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>';
-
-const VARIANTS = {
-  default: {
-    action: '<a class="cd-btn cd-btn--primary cd-btn--plain" href="/contact/">お問い合わせ</a>',
-    callbar_sub: `<a class="cd-callbar__sub" href="/contact/">${MAIL_ICON}メールで相談</a>`,
-  },
-  recruit: {
-    action: '<a class="cd-btn cd-btn--green cd-btn--plain" href="/recruit/#entry">応募する</a>',
-    callbar_sub: `<a class="cd-callbar__sub" href="/recruit/#entry">${MAIL_ICON}応募する</a>`,
-  },
-};
-
-function fill(template, variant) {
-  const slots = VARIANTS[variant] || VARIANTS.default;
-  return template.trimEnd().replace(/\{\{(\w+)\}\}/g, (m, key) => slots[key] ?? m);
-}
-
-function renderHeader(current, variant) {
-  let html = fill(headerHtml, variant);
+function renderHeader(current) {
+  let html = headerHtml.trimEnd();
   if (current) {
     // 表示中の印はヘッダーのナビ（最初の </nav> まで）だけに付ける
     const end = html.indexOf("</nav>");
@@ -46,17 +26,16 @@ function renderHeader(current, variant) {
 const rewriter = new HTMLRewriter().on("div[data-include]", {
   element(el) {
     const name = el.getAttribute("data-include");
-    const variant = el.getAttribute("data-variant");
     if (name === "header") {
-      el.replace(renderHeader(el.getAttribute("data-current"), variant), { html: true });
+      el.replace(renderHeader(el.getAttribute("data-current")), { html: true });
     } else if (name === "footer") {
-      el.replace(fill(footerHtml, variant), { html: true });
+      el.replace(footerHtml.trimEnd(), { html: true });
     }
   },
 });
 
 /*
- * 開発中の表示（ページ上部に固定する帯）
+ * 開発中の表示（ページ下部に固定する帯）
  *
  * workers.dev（プレビュー URL を含む）と localhost のときだけ出す。独自ドメインの本番には出ない。
  * 版と更新日は wrangler.jsonc の version_metadata（CF_VERSION_METADATA）から取る。
@@ -101,7 +80,7 @@ async function serve(request, env) {
   if (isDevHost(url.hostname)) {
     const devbar = renderDevbar(env.CF_VERSION_METADATA);
     out = new HTMLRewriter()
-      .on("body", { element(el) { el.prepend(devbar, { html: true }); } })
+      .on("body", { element(el) { el.append(devbar, { html: true }); } })
       .transform(out);
   }
   const headers = new Headers(out.headers);

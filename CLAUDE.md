@@ -23,7 +23,7 @@ public/                 配信されるファイル一式（Workers の静的ア
   assets/js/main.js     共通スクリプト
   images/               画像
 src/index.js            Worker（Basic 認証 → 静的アセットを返す → 共通部分を差し込む）
-src/partials/           共通部分の HTML（header.html＝ヘッダーとスマホメニュー、footer.html＝フッター・TOP ボタン・固定通話バー）
+src/partials/           共通部分の HTML（header.html＝ヘッダーとスマホメニュー、footer.html＝フッター・TOP ボタン）
 wrangler.jsonc          Cloudflare Workers の設定
 .claude/skills/design-system/  デザインシステムの Skill（色・文字・余白・角丸・影・動き・アイコンの指針）
 ```

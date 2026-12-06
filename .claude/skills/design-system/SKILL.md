@@ -29,6 +29,7 @@ description: MayMay サイトのデザインシステム（色・タイポグラ
 
 - 線のアイコンを使う。`viewBox="0 0 24 24"`、`fill="none"`、`stroke="currentColor"`、`stroke-width="2"`、線端・角は丸（`round`）。
 - 色は持たせず、置いた場所の文字色（`currentColor`）に従う。
+- 例外：トップの入口（`.cd-door__svg`）と採用ページの福利厚生（`.cd-benefit__icon`）は、元のイラストをトレースした塗りの SVG（`fill="currentColor"`、`viewBox="0 0 512 512"`）。色は CSS で付ける。
 - 文字に添えるときは `aria-hidden="true"` を付け、意味は隣の文字で伝える。
 - SVG はファイルにせず HTML に直接書く（共通部分は `src/partials/`）。
 - 外部リンク（`http` で始まる href）と PDF には、style.css が自動で外部リンクのアイコンを付ける（`--icon-external`）。HTML 側で矢印やアイコンを足さない。

@@ -88,6 +88,33 @@
     }, { passive: true });
   });
 
+  /* ---------- 折りたたみ（details）へのページ内リンク：開いてから移動 ---------- */
+  function openDetailsFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', openDetailsFromHash);
+  openDetailsFromHash();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) openDetailsFromHash();
+  });
+
+  /* ---------- Instagram 公式埋め込み：data-ig-posts に投稿URL（空白区切り）があれば差し替え ---------- */
+  document.querySelectorAll('[data-ig-posts]').forEach(function (box) {
+    var urls = box.getAttribute('data-ig-posts').split(/\s+/).filter(Boolean);
+    if (!urls.length) return;
+    box.innerHTML = urls.map(function (u) {
+      return '<blockquote class="instagram-media" data-instgrm-permalink="' + u + '" data-instgrm-version="14"><a href="' + u + '" target="_blank" rel="noopener">Instagram で見る</a></blockquote>';
+    }).join('');
+    box.classList.add('is-embed');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.instagram.com/embed.js';
+    document.body.appendChild(s);
+  });
+
   /* ---------- Page-top button ---------- */
   var top = document.querySelector('.cd-pagetop');
   if (top) {

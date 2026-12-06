@@ -13,7 +13,7 @@ CLAUDE.mdはミニマムに記載し、新たな章は作成しないこと
 ```
 public/                 配信されるファイル一式（Workers の静的アセット）
   index.html            トップページ
-  users/                ご利用の方へ
+  users/                ご利用をお考えの方へ
   survey/               アンケート結果
   blog/                 お知らせ・ブログ一覧（記事は blog/<slug>/index.html）
   recruit/              採用情報（エントリーフォーム含む）

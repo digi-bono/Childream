@@ -27,6 +27,7 @@
   --facebook-50: #e8f0fe;
   --instagram-ink: #c13584;
   --instagram-50: #fff1e6;
+  --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E");
   --space-6: 6px;
   --space-10: 10px;
   --space-14: 14px;
@@ -104,6 +105,17 @@ h1,h2,h3,h4,h5{font-family:var(--font-round);letter-spacing:.06em}
 .cd-btn--lg{padding:16px 18px 16px 36px;font-size:1.05rem}
 .cd-btn--block{display:flex;width:100%}
 .cd-btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- 外部リンク・PDF の印（文字の横に小さなアイコン。アイコンだけのリンクとカードは対象外） ---------- */
+a:is([href^="http"],[href$=".pdf"]):not(.cd-btn,.cd-post,.cd-header__icon,.cd-header__sns a,.cd-postlist a,.pg-recent a)::after,
+.cd-post:is([href^="http"],[href$=".pdf"]) .cd-post__title::after,
+.cd-postlist a:is([href^="http"],[href$=".pdf"]) span:last-child::after,
+.pg-recent a:is([href^="http"],[href$=".pdf"]) span::after{
+  content:"";content:""/"（外部リンク）";display:inline-block;flex:none;width:.85em;height:.85em;margin-left:.3em;vertical-align:-.05em;
+  background:currentColor;-webkit-mask:var(--icon-external) center/contain no-repeat;mask:var(--icon-external) center/contain no-repeat}
+.cd-btn:is([href^="http"],[href$=".pdf"]) .cd-btn__arrow{font-size:0}
+.cd-btn:is([href^="http"],[href$=".pdf"]) .cd-btn__arrow::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--icon-external) center/contain no-repeat;mask:var(--icon-external) center/contain no-repeat}
+.cd-btn:is([href^="http"],[href$=".pdf"]):hover .cd-btn__arrow{transform:none}
 
 /* ---------- Badge ---------- */
 .cd-badge{display:inline-flex;align-items:center;gap:4px;background:var(--surface);color:var(--pink-ink);

@@ -27,6 +27,7 @@
   --facebook-50: #e8f0fe;
   --instagram-ink: #c13584;
   --instagram-50: #fff1e6;
+  --clover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath transform='rotate%280 50 50%29' d='M50 54C33 44 22 26 34 15c7-6 14-2 16 6c2-8 9-12 16-6c12 11 1 29-16 39z'/%3E%3Cpath transform='rotate%2890 50 50%29' d='M50 54C33 44 22 26 34 15c7-6 14-2 16 6c2-8 9-12 16-6c12 11 1 29-16 39z'/%3E%3Cpath transform='rotate%28180 50 50%29' d='M50 54C33 44 22 26 34 15c7-6 14-2 16 6c2-8 9-12 16-6c12 11 1 29-16 39z'/%3E%3Cpath transform='rotate%28270 50 50%29' d='M50 54C33 44 22 26 34 15c7-6 14-2 16 6c2-8 9-12 16-6c12 11 1 29-16 39z'/%3E%3Ccircle cx='50' cy='50' r='9'/%3E%3C/svg%3E");
   --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E");
   --space-6: 6px;
   --space-10: 10px;
@@ -177,6 +178,9 @@ a.cd-card:hover,.cd-card--hover:hover{transform:translateY(-4px);box-shadow:var(
 .cd-card__kanji{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--pink-50);
   font:700 2.4rem/1 var(--font-round);color:var(--pink-ink)}
 .cd-card--green .cd-card__kanji{background:var(--green-50);color:var(--green-ink)}
+/* 名・命・明：看板の四つ葉に合わせ、四つ葉の形の上に文字を置く */
+.cd-card__kanji--clover,.cd-card--green .cd-card__kanji--clover{position:relative;isolation:isolate;background:none;color:var(--pink-ink)}
+.cd-card__kanji--clover::before{content:"";position:absolute;inset:-8px;z-index:-1;background:var(--pink-light);-webkit-mask:var(--clover) center/contain no-repeat;mask:var(--clover) center/contain no-repeat}
 
 /* ---------- Audience doors ---------- */
 .cd-doors{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-24)}

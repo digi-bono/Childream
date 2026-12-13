@@ -65,6 +65,47 @@ function renderDevbar(meta) {
   return `<div class="cd-devbar" role="note">${parts.map(escapeHtml).join("<span aria-hidden=\"true\">｜</span>")}</div>`;
 }
 
+/*
+ * キャッシュ
+ *
+ * ページ内の画像・CSS・JS の URL に版（?v=デプロイの版 ID）を付ける。
+ * 版付きの URL は中身が変わらないので 1 年キャッシュし、デプロイすると URL が変わって新しいものが取られる。
+ * 版なしで直接開かれた場合は 1 日だけキャッシュする。HTML はキャッシュさせない。
+ * ローカル（wrangler dev）は編集しても版 ID が変わらないため、版を付けずキャッシュもさせない。
+ */
+function isLocalHost(hostname) {
+  return hostname === "localhost" || hostname === "127.0.0.1";
+}
+
+const ASSET_PATH = /^\/(assets|images)\//;
+
+function addVersion(attr, version) {
+  return {
+    element(el) {
+      const value = el.getAttribute(attr);
+      if (!value || !ASSET_PATH.test(value) || value.includes("?")) return;
+      el.setAttribute(attr, `${value}?v=${version}`);
+    },
+  };
+}
+
+function versionAssets(response, version) {
+  if (!version) return response;
+  return new HTMLRewriter()
+    .on("img[src]", addVersion("src", version))
+    .on("link[href]", addVersion("href", version))
+    .on("script[src]", addVersion("src", version))
+    .transform(response);
+}
+
+function withCache(res, url) {
+  if (!ASSET_PATH.test(url.pathname) || !res.ok) return res;
+  const headers = new Headers(res.headers);
+  if (isLocalHost(url.hostname)) headers.set("Cache-Control", "no-cache");
+  else headers.set("Cache-Control", url.searchParams.has("v") ? "public, max-age=31536000, immutable" : "public, max-age=86400");
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 async function serve(request, env) {
   const url = new URL(request.url);
   if (url.pathname.endsWith("/") || url.pathname.endsWith(".html")) {
@@ -75,8 +116,9 @@ async function serve(request, env) {
   }
   const res = await env.ASSETS.fetch(request);
   const type = res.headers.get("Content-Type") || "";
-  if (!type.includes("text/html")) return res;
-  let out = rewriter.transform(res);
+  if (!type.includes("text/html")) return withCache(res, url);
+  const version = !isLocalHost(url.hostname) && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id;
+  let out = versionAssets(rewriter.transform(res), version);
   if (isDevHost(url.hostname)) {
     const devbar = renderDevbar(env.CF_VERSION_METADATA);
     out = new HTMLRewriter()
@@ -86,6 +128,7 @@ async function serve(request, env) {
   const headers = new Headers(out.headers);
   // 共通部分だけ変わってもページの ETag は変わらないため、古い表示が残らないよう外す
   headers.delete("ETag");
+  headers.set("Cache-Control", "no-cache");
   return new Response(out.body, { status: out.status, statusText: out.statusText, headers });
 }
 

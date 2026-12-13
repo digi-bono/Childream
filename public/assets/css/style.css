@@ -2,7 +2,7 @@
    1) tokens   : generated from the design system's tokens.json
    2) components: the design system's bundle.css
    3) site     : page layouts (top page / sub pages / mobile) — see site.css section */
-@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Quicksand:wght@500;600;700&display=swap");
+/* Webフォントは各ページの <head> の <link> で読み込む（@import だと読み込みが直列になり表示が遅れる） */
 
 :root{
   --cream: #fffaf2;
@@ -49,7 +49,7 @@
   --logo-h: 42px;
   --border-accent: 4px;
   --font-round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", sans-serif;
-  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-sans: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   --font-en: Quicksand, "Zen Maru Gothic", sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -63,6 +63,7 @@ h1,h2,h3,h4,h5{font-family:var(--font-round);letter-spacing:.06em}
 
 /* ---------- Motion ---------- */
 @keyframes cd-fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes cd-blurSoft{from{opacity:.4;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
 @keyframes cd-blurIn{from{opacity:0;filter:blur(10px);transform:scale(1.02)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes cd-zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes cd-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -74,11 +75,12 @@ h1,h2,h3,h4,h5{font-family:var(--font-round);letter-spacing:.06em}
 .cd-js .cd-reveal.is-in[data-delay="2"]{animation-delay:.24s}
 .cd-js .cd-reveal.is-in[data-delay="3"]{animation-delay:.36s}
 .cd-blur{animation:cd-blurIn 1.2s ease both}
+.cd-blur-soft{animation:cd-blurSoft .6s ease both}
 .cd-float{animation:cd-float 6s ease-in-out infinite}
 .cd-sway{display:inline-block;transform-origin:50% 90%;animation:cd-sway 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){
   .cd-js .cd-reveal{opacity:1}
-  .cd-js .cd-reveal.is-in,.cd-blur,.cd-float,.cd-sway,.cd-zoom{animation:none!important}
+  .cd-js .cd-reveal.is-in,.cd-blur,.cd-blur-soft,.cd-float,.cd-sway,.cd-zoom{animation:none!important}
   *{transition:none!important}
 }
 
@@ -502,7 +504,7 @@ html{scroll-behavior:smooth;scroll-padding-top:100px}
 .m-menu.is-open .m-menu__scrim{opacity:1}
 .m-menu.is-open .m-menu__panel{transform:none}
 .m-menu__top{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 6px}
-.m-menu__top img{height:34px}
+.m-menu__top img{height:34px;width:auto}
 .m-menu__close{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--pink-50);color:var(--pink-ink);cursor:pointer}
 .m-menu__close svg{width:22px;height:22px}
 .m-menu__group{margin-top:22px}

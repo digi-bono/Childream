@@ -2,6 +2,7 @@
   "keyframes": [
     {"name": "cd-fadeUp", "css": "from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}", "usage": "スクロールで要素がふわっと下から出る（.cd-reveal → .is-in）。"},
     {"name": "cd-blurIn", "css": "from{opacity:0;filter:blur(10px);transform:scale(1.02)}to{opacity:1;filter:blur(0);transform:none}", "usage": "ページ見出し・ヒーローの文字がぼかしから現れる（.cd-blur）。"},
+    {"name": "cd-blurSoft", "css": "from{opacity:.4;filter:blur(4px)}to{opacity:1;filter:blur(0)}", "usage": "ヒーロー写真の出現（.cd-blur-soft）。透明から始めない・遅延なしにして、表示速度（LCP）を落とさない。"},
     {"name": "cd-zoom", "css": "from{transform:scale(1)}to{transform:scale(1.08)}", "usage": "トップのヒーロー写真をゆっくり拡大する。"},
     {"name": "cd-float", "css": "0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}", "usage": "装飾の丸がゆらゆら上下する（.cd-float）。"},
     {"name": "cd-sway", "css": "0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}", "usage": "見出しの四つ葉が左右に揺れる（.cd-sway、transform-origin: 50% 90%）。"}
@@ -11,6 +12,7 @@
     {"name": "reveal", "value": "cd-fadeUp .8s ease-soft both", "usage": "スクロール出現。"},
     {"name": "reveal-stagger", "value": ".12s", "usage": "並んだ要素の時間差（data-delay=1/2/3 で .12s / .24s / .36s）。"},
     {"name": "blur-in", "value": "cd-blurIn 1.2s ease both", "usage": "見出しの出現。続く要素は .1s ずつ遅らせる。"},
+    {"name": "blur-soft", "value": "cd-blurSoft .6s ease both", "usage": "ヒーロー写真（最初に大きく表示される画像）。"},
     {"name": "hero-zoom", "value": "cd-zoom 12s linear both", "usage": "ヒーロー写真。"},
     {"name": "float", "value": "cd-float 6s ease-in-out infinite", "usage": "装飾の丸。"},
     {"name": "sway", "value": "cd-sway 4s ease-in-out infinite", "usage": "四つ葉。"},

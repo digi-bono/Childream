@@ -29,6 +29,16 @@ wrangler.jsonc          Cloudflare Workers の設定
 .claude/skills/design-system/  デザインシステムの Skill（色・文字・余白・角丸・影・動き・アイコンの指針）
 ```
 
+## コマンド
+
+| コマンド | 説明 |
+| --- | --- |
+| `npx wrangler dev` | ローカルで確認 |
+| `npx wrangler versions upload --preview-alias <エイリアス>` | プレビューに反映（本番は変わらない）。URL は `<エイリアス>-childream.<サブドメイン>.workers.dev` |
+| `npx wrangler deploy` | 本番にデプロイ |
+| `npx wrangler secret put BASIC_AUTH_USER` / `BASIC_AUTH_PASSWORD` | Basic 認証の ID・パスワードを Cloudflare に登録 |
+| `npx wrangler tail` | 本番のログをリアルタイムで表示 |
+
 ## 機密情報の扱い
 
 - パスワード、APIトークン、認証情報、`.dev.vars` の中身はコミットしない
